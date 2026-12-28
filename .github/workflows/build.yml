@@ -19,6 +19,8 @@ jobs:
         run: |
           mkdir -p app/src/main/assets app/src/main/java/com/gajananbodhe/sankhya
           cp index.html app/src/main/assets/index.html
+          mkdir -p app/src/main/res/drawable-nodpi
+          cp icon.png app/src/main/res/drawable-nodpi/icon.png
 
           cat > settings.gradle <<'END'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -35,8 +37,8 @@ jobs:
                   applicationId 'com.gajananbodhe.sankhya'
                   minSdk 24
                   targetSdk 34
-                  versionCode 1
-                  versionName '1.0'
+                  versionCode 2
+                  versionName '1.1'
               }
           }
           END
@@ -45,7 +47,8 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
               <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
-              <application android:label="संख्या खेळघर"
+              <application android:label="Sankhya KhelGhar"
+                  android:icon="@drawable/icon"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar">
                   <activity android:name=".MainActivity" android:exported="true"
                       android:screenOrientation="portrait"
@@ -101,8 +104,10 @@ jobs:
               }
           }
           END
-      - run: gradle assembleDebug
+      - run: |
+          gradle assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "Sankhya KhelGhar.apk"
       - uses: actions/upload-artifact@v7
         with:
           name: SankhyaKhelghar-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Sankhya KhelGhar.apk
